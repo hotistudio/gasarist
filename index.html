@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<meta name="theme-color" content="#ff5e8a">
+<meta name="description" content="Suno AI로 만든 음악의 가사와 프롬프트를 저장하는 개인 아카이브">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Suno Archive">
+<title>Suno Archive · 나의 음악 보관소</title>
+
+<!-- 파비콘 (SVG 인라인) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff5e8a'/%3E%3Cstop offset='100%25' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Cpath d='M38 30v32a10 10 0 1 1-6-9V36l24-6v22a10 10 0 1 1-6-9V24z' fill='white'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff5e8a'/%3E%3Cstop offset='100%25' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Cpath d='M38 30v32a10 10 0 1 1-6-9V36l24-6v22a10 10 0 1 1-6-9V24z' fill='white'/%3E%3C/svg%3E">
+
+<!-- PWA 매니페스트 (인라인) -->
+<link rel="manifest" href='data:application/manifest+json,{"name":"Suno Archive","short_name":"Suno Archive","start_url":"./","display":"standalone","background_color":"%23fdf9f3","theme_color":"%23ff5e8a","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%25%27 y1=%270%25%27 x2=%27100%25%27 y2=%27100%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23ff5e8a%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%237c5cff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27url(%23g)%27/%3E%3Cpath d=%27M38 30v32a10 10 0 1 1-6-9V36l24-6v22a10 10 0 1 1-6-9V24z%27 fill=%27white%27/%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml"}]}'>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="light"] {
+    --bg: #fdf9f3;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --border: #ede4d3;
+    --text: #2a2330;
+    --text-dim: #8a7e8e;
+    --accent: #ff5e8a;
+    --accent-soft: #ffe4ec;
+    --accent-text: #ffffff;
+    --secondary: #7c5cff;
+    --secondary-soft: #ece7ff;
+    --tertiary: #ffb84d;
+    --danger: #e54858;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 12px 40px -12px rgba(255, 94, 138, 0.18);
+    --shadow-card: 0 4px 20px -8px rgba(124, 92, 255, 0.12);
+    --bg-gradient-1: rgba(255, 94, 138, 0.08);
+    --bg-gradient-2: rgba(124, 92, 255, 0.07);
+    --bg-gradient-3: rgba(255, 184, 77, 0.06);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0e0d10;
+    --bg-elev: #16151a;
+    --bg-card: #1c1a21;
+    --border: #2a2731;
+    --text: #ecebe8;
+    --text-dim: #908a98;
+    --accent: #ff7aa3;
+    --accent-soft: #3d1f2a;
+    --accent-text: #0a0a0a;
+    --secondary: #a896ff;
+    --secondary-soft: #2a2440;
+    --tertiary: #ffc16e;
+    --danger: #ff6b6b;
+    --shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+    --shadow-card: 0 4px 20px -8px rgba(0, 0, 0, 0.3);
+    --bg-gradient-1: rgba(255, 122, 163, 0.06);
+    --bg-gradient-2: rgba(168, 150, 255, 0.05);
+    --bg-gradient-3: rgba(255, 193, 110, 0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse at top left, var(--bg-gradient-1), transparent 55%),
+      radial-gradient(ellipse at top right, var(--bg-gradient-2), transparent 50%),
+      radial-gradient(ellipse at bottom center, var(--bg-gradient-3), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  /* ─── 헤더 ─── */
+  header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .brand h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    font-style: italic;
+  }
+
+  .brand .dot {
+    width: 10px;
+    height: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    border-radius: 50%;
+    box-shadow: 0 0 16px var(--accent);
+  }
+
+  .brand .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  /* ─── 메인 레이아웃 ─── */
+  main {
+    padding: 28px 32px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .search-wrap {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+  }
+
+  .search {
+    width: 100%;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px 12px 42px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .search:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .filter-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.2s;
+  }
+
+  .chip:hover { color: var(--accent); border-color: var(--accent); }
+  .chip.active {
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    color: var(--accent-text);
+    border-color: transparent;
+    font-weight: 500;
+  }
+
+  /* ─── 버튼 ─── */
+  .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 11px 18px;
+    border-radius: var(--radius-sm);
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    color: var(--accent-text);
+    box-shadow: 0 4px 14px -4px var(--accent);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -6px var(--accent); }
+
+  .btn-ghost {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn-icon {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .btn-icon:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+
+  /* ─── 카드 그리드 ─── */
+  .stats {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+  .stats span {
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--secondary));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 16px 40px -12px rgba(255, 94, 138, 0.25);
+  }
+  .card:hover::before { transform: scaleY(1); }
+
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    line-height: 1.25;
+    word-break: keep-all;
+  }
+
+  .card-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+  }
+
+  .card-section {
+    margin-top: 12px;
+  }
+
+  .card-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .card-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 14px;
+  }
+
+  .tag {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+  }
+
+  .card-foot {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .has-audio { color: var(--accent); }
+
+  /* ─── 빈 상태 ─── */
+  .empty {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--text-dim);
+  }
+  .empty .big {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 48px;
+    margin-bottom: 8px;
+    color: var(--text);
+    opacity: 0.4;
+  }
+  .empty p { font-size: 14px; margin-top: 12px; }
+
+  /* ─── 모달 ─── */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  .modal-backdrop.show { display: flex; }
+
+  .modal {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 720px;
+    padding: 32px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow);
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .modal-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  .close {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    padding: 4px;
+  }
+  .close:hover { color: var(--text); }
+
+  /* ─── 커버 이미지 ─── */
+  .pl-cover.has-image,
+  .pl-detail-cover.has-image {
+    background: var(--bg);
+  }
+  .pl-cover.has-image::before,
+  .pl-detail-cover.has-image::before {
+    display: none;
+  }
+  .pl-cover img,
+  .pl-detail-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+  }
+
+  /* 커버 타입 선택 탭 */
+  .cover-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  .cover-tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 8px 12px;
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 7px;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+  .cover-tab.active {
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    color: var(--accent-text);
+  }
+
+  /* 이미지 업로드 영역 */
+  .cover-upload {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--bg);
+  }
+  .cover-upload:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .cover-upload-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+    color: var(--text-dim);
+  }
+  .cover-upload-text {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .cover-upload-hint {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+    opacity: 0.7;
+  }
+
+  .cover-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 200px;
+    margin: 0 auto;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .cover-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cover-preview-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    color: white;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .cover-preview-remove:hover { background: var(--danger); }
+
+  /* ─── 탭 네비게이션 ─── */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab {
+    background: transparent;
+    border: none;
+    padding: 12px 20px;
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tab:hover { color: var(--text); }
+
+  .tab.active { color: var(--accent); }
+  .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--secondary));
+    border-radius: 2px;
+  }
+
+  .tab-count {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ─── 플레이리스트 카드 ─── */
+  .pl-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .pl-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--secondary);
+    box-shadow: 0 16px 40px -12px rgba(124, 92, 255, 0.25);
+  }
+
+  .pl-cover {
+    width: 100%;
+    aspect-ratio: 1.6 / 1;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pl-cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.3), transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(0,0,0,0.15), transparent 50%);
+  }
+
+  .pl-cover-emoji {
+    font-size: 48px;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+  }
+
+  .pl-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+    word-break: keep-all;
+  }
+
+  .pl-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 38px;
+  }
+
+  .pl-meta {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .pl-meta .count {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ─── 보기 크기: 작게 (그리드) ─── */
+  .pl-grid.size-small {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+  }
+  .pl-grid.size-small .pl-card { padding: 14px; }
+  .pl-grid.size-small .pl-cover {
+    aspect-ratio: 1 / 1;
+    margin-bottom: 10px;
+  }
+  .pl-grid.size-small .pl-cover-emoji { font-size: 36px; }
+  .pl-grid.size-small .pl-title {
+    font-size: 14px;
+    margin-bottom: 2px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pl-grid.size-small .pl-desc { display: none; }
+  .pl-grid.size-small .pl-meta {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: none;
+    font-size: 10px;
+  }
+  .pl-grid.size-small .pl-meta span:last-child { display: none; }
+
+  /* ─── 보기 크기: 리스트 ─── */
+  .pl-grid.size-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .pl-grid.size-list .pl-card {
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 16px;
+    align-items: center;
+  }
+  .pl-grid.size-list .pl-card:hover { transform: translateX(4px); }
+  .pl-grid.size-list .pl-cover {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 0;
+    border-radius: 10px;
+    aspect-ratio: 1;
+  }
+  .pl-grid.size-list .pl-cover-emoji { font-size: 28px; }
+  .pl-grid.size-list .pl-title {
+    font-size: 16px;
+    margin-bottom: 2px;
+    line-height: 1.3;
+  }
+  .pl-grid.size-list .pl-desc {
+    min-height: 0;
+    font-size: 12px;
+    -webkit-line-clamp: 1;
+  }
+  .pl-grid.size-list .pl-meta {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  /* ─── 크기 전환 토글 ─── */
+  .size-toggle {
+    display: inline-flex;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .size-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 7px 10px;
+    border-radius: 7px;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .size-btn:hover { color: var(--text); }
+  .size-btn.active {
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    color: var(--accent-text);
+  }
+
+  /* ─── 플레이리스트 상세 (트랙 리스트) ─── */
+  .pl-detail-head {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 28px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .pl-detail-cover {
+    width: 200px;
+    height: 200px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px -15px rgba(124, 92, 255, 0.4);
+  }
+
+  .pl-detail-cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.3), transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(0,0,0,0.15), transparent 50%);
+  }
+
+  .pl-detail-cover-emoji {
+    font-size: 80px;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 6px 16px rgba(0,0,0,0.25));
+  }
+
+  .pl-detail-info {
+    flex: 1;
+    min-width: 280px;
+  }
+
+  .pl-detail-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .pl-detail-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    word-break: keep-all;
+  }
+
+  .pl-detail-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .pl-detail-stats {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .pl-detail-stats span {
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+  }
+
+  .pl-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .back-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 6px 0;
+    margin-bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--accent); }
+
+  /* 트랙 리스트 */
+  .track-list {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .track {
+    display: grid;
+    grid-template-columns: 36px 1fr auto auto;
+    gap: 16px;
+    padding: 14px 18px;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .track:last-child { border-bottom: none; }
+  .track:hover { background: var(--bg-elev); }
+
+  .track-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--text-dim);
+    text-align: center;
+  }
+
+  .track-main {
+    min-width: 0;
+  }
+
+  .track-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .track-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .track-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .track-tags .tag { font-size: 10px; padding: 2px 8px; }
+
+  .track-remove {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    opacity: 0;
+    transition: all 0.2s;
+  }
+  .track:hover .track-remove { opacity: 1; }
+  .track-remove:hover { color: var(--danger); background: var(--accent-soft); }
+
+  .pl-empty-tracks {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+
+  /* ─── 곡 선택 모달 (트랙 추가) ─── */
+  .song-picker {
+    max-height: 50vh;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .picker-item {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .picker-item:last-child { border-bottom: none; }
+  .picker-item:hover { background: var(--bg-card); }
+
+  .picker-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .picker-item.selected .picker-checkbox {
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    border-color: transparent;
+  }
+  .picker-item.selected .picker-checkbox svg { opacity: 1; }
+  .picker-checkbox svg { opacity: 0; color: white; }
+
+  .picker-info { flex: 1; min-width: 0; }
+  .picker-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .picker-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .picker-already {
+    font-size: 10px;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  /* ─── 이모지 피커 ─── */
+  .emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 4px;
+    padding: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    max-height: 180px;
+    overflow-y: auto;
+  }
+  .emoji-btn {
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    padding: 6px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+  .emoji-btn:hover { background: var(--bg-card); }
+  .emoji-btn.selected { background: var(--accent-soft); }
+
+  /* ─── 폼 ─── */
+  .field {
+    margin-bottom: 18px;
+  }
+
+  .field label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 7px;
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .field input:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .field textarea { min-height: 80px; line-height: 1.6; }
+  .field .lyrics { min-height: 140px; font-family: 'Noto Sans KR', sans-serif; }
+  .field .prompt-area { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+  .field-hint {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .audio-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .audio-row input[type="file"] { display: none; }
+  .file-btn {
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    color: var(--text-dim);
+    padding: 0 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .file-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  .audio-preview {
+    margin-top: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    display: none;
+  }
+  .audio-preview.show { display: block; }
+  .audio-preview audio { width: 100%; }
+  .audio-preview .filename {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─── 상세 보기 ─── */
+  .detail-section {
+    margin-bottom: 22px;
+  }
+  .detail-section h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .detail-section .content {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .detail-section .content.mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+
+  /* ─── 토스트 ─── */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: linear-gradient(135deg, var(--accent), var(--secondary));
+    color: var(--accent-text);
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 30px rgba(255, 94, 138, 0.4);
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 200;
+    pointer-events: none;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ─── 반응형 ─── */
+  @media (max-width: 768px) {
+    header { padding: 20px 20px 16px; }
+    main { padding: 20px 20px 60px; }
+    .brand h1 { font-size: 22px; }
+    .brand .tag { display: none; }
+    .grid { grid-template-columns: 1fr; gap: 14px; }
+    .card { padding: 18px; }
+    .card-title { font-size: 19px; }
+    .modal { padding: 22px; margin-top: 20px; }
+    .modal-title { font-size: 21px; }
+    .form-actions { flex-direction: column-reverse; }
+    .form-actions .btn { width: 100%; justify-content: center; }
+    .toolbar { gap: 8px; }
+    .search-wrap { min-width: 100%; }
+    .tab { padding: 10px 14px; font-size: 13px; }
+    .pl-detail-cover { width: 140px; height: 140px; }
+    .pl-detail-cover-emoji { font-size: 56px; }
+    .pl-detail-title { font-size: 30px; }
+    .track { grid-template-columns: 28px 1fr auto; gap: 10px; padding: 12px 14px; }
+    .track-tags { display: none; }
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* 스크롤바 */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3640; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="dot"></span>
+    <h1>Suno Archive</h1>
+    <span class="tag">music journal</span>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-icon" id="btnTheme" title="테마 전환">
+      <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="btn btn-icon" id="btnExport" title="JSON 내보내기">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    </button>
+    <button class="btn btn-icon" id="btnImport" title="JSON 가져오기">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    </button>
+    <input type="file" id="importFile" accept=".json" style="display:none">
+    <button class="btn btn-primary" id="btnNew">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      새 곡 추가
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- 탭 네비게이션 -->
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="songs">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      곡
+      <span class="tab-count" id="songsCount">0</span>
+    </button>
+    <button class="tab" data-tab="playlists">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      플레이리스트
+      <span class="tab-count" id="plCount">0</span>
+    </button>
+  </div>
+
+  <!-- 곡 뷰 -->
+  <div class="view active" id="viewSongs">
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search" id="search" placeholder="제목, 가사, 프롬프트, 메모 검색…">
+      </div>
+      <div class="filter-chips" id="filterChips"></div>
+    </div>
+
+    <div class="stats" id="stats">곡 0개</div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="empty" id="empty" style="display:none">
+      <div class="big">∅</div>
+      <p>아직 저장된 곡이 없습니다.</p>
+      <p style="font-size:12px;margin-top:6px;font-family:'JetBrains Mono',monospace;opacity:0.6">우측 상단의 [+ 새 곡 추가] 버튼을 눌러 시작하세요.</p>
+    </div>
+  </div>
+
+  <!-- 플레이리스트 뷰 -->
+  <div class="view" id="viewPlaylists">
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search" id="plSearch" placeholder="플레이리스트 검색…">
+      </div>
+      <div class="size-toggle" id="sizeToggle">
+        <button class="size-btn" data-size="small" title="작게">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </button>
+        <button class="size-btn active" data-size="normal" title="보통">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="9" height="9" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="9" height="9" rx="1"/></svg>
+        </button>
+        <button class="size-btn" data-size="list" title="목록">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-primary" id="btnNewPl">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        새 플레이리스트
+      </button>
+    </div>
+
+    <div class="stats" id="plStats">플레이리스트 0개</div>
+
+    <div class="grid pl-grid" id="plGrid"></div>
+
+    <div class="empty" id="plEmpty" style="display:none">
+      <div class="big">♫</div>
+      <p>아직 플레이리스트가 없습니다.</p>
+      <p style="font-size:12px;margin-top:6px;font-family:'JetBrains Mono',monospace;opacity:0.6">곡을 모아서 배경음악 컬렉션을 만들어보세요.</p>
+    </div>
+  </div>
+
+  <!-- 플레이리스트 상세 뷰 -->
+  <div class="view" id="viewPlDetail">
+    <button class="back-btn" id="backToPlList">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      플레이리스트 목록
+    </button>
+
+    <div class="pl-detail-head">
+      <div class="pl-detail-cover" id="plDetailCover">
+        <div class="pl-detail-cover-emoji" id="plDetailEmoji">🎵</div>
+      </div>
+      <div class="pl-detail-info">
+        <div class="pl-detail-label">PLAYLIST</div>
+        <div class="pl-detail-title" id="plDetailTitle"></div>
+        <div class="pl-detail-desc" id="plDetailDesc"></div>
+        <div class="pl-detail-stats" id="plDetailStats"></div>
+      </div>
+    </div>
+
+    <div class="pl-actions">
+      <button class="btn btn-primary" id="btnAddTracks">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        곡 추가
+      </button>
+      <button class="btn btn-ghost" id="btnEditPl">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        편집
+      </button>
+      <button class="btn btn-ghost" id="btnDeletePl" style="color:var(--danger);border-color:var(--danger)">
+        삭제
+      </button>
+    </div>
+
+    <div class="track-list" id="trackList"></div>
+    <div class="pl-empty-tracks" id="trackEmpty" style="display:none">
+      이 플레이리스트에는 아직 곡이 없습니다.
+    </div>
+  </div>
+</main>
+
+<!-- ─── 편집 모달 ─── -->
+<div class="modal-backdrop" id="modalEdit">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="editTitle">새 곡 추가</div>
+      <button class="close" id="closeEdit">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <form id="form" onsubmit="return false">
+      <div class="field">
+        <label>제목 *</label>
+        <input type="text" id="fTitle" required placeholder="곡 제목을 입력하세요">
+      </div>
+
+      <div class="field">
+        <label>프롬프트</label>
+        <textarea id="fPrompt" class="prompt-area" placeholder="Suno에 입력한 프롬프트 (장르, 분위기, 악기, BPM 등)"></textarea>
+      </div>
+
+      <div class="field">
+        <label>가사</label>
+        <textarea id="fLyrics" class="lyrics" placeholder="가사를 입력하세요"></textarea>
+      </div>
+
+      <div class="field">
+        <label>태그 / 장르</label>
+        <input type="text" id="fTags" placeholder="예: lofi, jazz, 가을, 새벽 (쉼표로 구분)">
+        <div class="field-hint">쉼표 ( , ) 로 구분합니다</div>
+      </div>
+
+      <div class="field">
+        <label>오디오</label>
+        <div class="audio-row">
+          <input type="url" id="fAudioUrl" placeholder="https://suno.com/song/...">
+          <label for="fAudioFile" class="file-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            파일 업로드
+          </label>
+          <input type="file" id="fAudioFile" accept="audio/*">
+        </div>
+        <div class="audio-preview" id="audioPreview">
+          <div class="filename" id="audioFilename"></div>
+          <audio controls id="audioPlayer"></audio>
+          <button type="button" class="btn btn-ghost" id="removeAudio" style="margin-top:8px;font-size:11px;padding:6px 12px">파일 제거</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>메모 / 감상</label>
+        <textarea id="fNotes" placeholder="작업하면서 느낀 점, 영감, 후기 등"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" id="btnDelete" style="color:var(--danger);border-color:var(--danger);display:none">삭제</button>
+        <div style="display:flex;gap:10px;margin-left:auto">
+          <button type="button" class="btn btn-ghost" id="cancelEdit">취소</button>
+          <button type="submit" class="btn btn-primary" id="saveEdit">저장</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── 상세 보기 모달 ─── -->
+<div class="modal-backdrop" id="modalView">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="vTitle"></div>
+      <button class="close" id="closeView">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="card-date" id="vDate" style="margin-bottom:20px"></div>
+
+    <div id="vTagsWrap" class="card-tags" style="margin-bottom:20px"></div>
+
+    <div class="detail-section" id="vPromptSection">
+      <h3>프롬프트</h3>
+      <div class="content mono" id="vPrompt"></div>
+    </div>
+
+    <div class="detail-section" id="vLyricsSection">
+      <h3>가사</h3>
+      <div class="content" id="vLyrics"></div>
+    </div>
+
+    <div class="detail-section" id="vAudioSection">
+      <h3>오디오</h3>
+      <div class="content" id="vAudio"></div>
+    </div>
+
+    <div class="detail-section" id="vNotesSection">
+      <h3>메모 / 감상</h3>
+      <div class="content" id="vNotes"></div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-ghost" id="btnEditFromView">편집</button>
+      <button class="btn btn-primary" id="btnCloseView2" style="margin-left:auto">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ─── 플레이리스트 편집 모달 ─── -->
+<div class="modal-backdrop" id="modalPlEdit">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="plEditTitle">새 플레이리스트</div>
+      <button class="close" id="closePlEdit">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <form id="plForm" onsubmit="return false">
+      <div class="field">
+        <label>이름 *</label>
+        <input type="text" id="fPlName" required placeholder="예: 카페 분위기 BGM">
+      </div>
+
+      <div class="field">
+        <label>설명</label>
+        <textarea id="fPlDesc" placeholder="이 플레이리스트의 분위기, 용도 등"></textarea>
+      </div>
+
+      <div class="field">
+        <label>커버</label>
+        <div class="cover-tabs">
+          <button type="button" class="cover-tab active" data-cover-tab="emoji">이모지</button>
+          <button type="button" class="cover-tab" data-cover-tab="image">이미지 업로드</button>
+        </div>
+
+        <div id="coverEmojiPanel">
+          <div class="emoji-grid" id="emojiGrid"></div>
+        </div>
+
+        <div id="coverImagePanel" style="display:none">
+          <div class="cover-upload" id="coverUpload">
+            <div class="cover-upload-icon">📷</div>
+            <div class="cover-upload-text">클릭해서 이미지 선택</div>
+            <div class="cover-upload-hint">JPG, PNG, WEBP · 최대 2MB</div>
+          </div>
+          <input type="file" id="coverFile" accept="image/*" style="display:none">
+          <div class="cover-preview" id="coverPreview" style="display:none">
+            <img id="coverPreviewImg" alt="">
+            <button type="button" class="cover-preview-remove" id="removeCover" title="제거">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <div style="display:flex;gap:10px;margin-left:auto">
+          <button type="button" class="btn btn-ghost" id="cancelPlEdit">취소</button>
+          <button type="submit" class="btn btn-primary" id="savePlEdit">저장</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── 곡 선택 모달 ─── -->
+<div class="modal-backdrop" id="modalSongPicker">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">곡 추가</div>
+      <button class="close" id="closeSongPicker">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="field">
+      <input type="text" id="pickerSearch" placeholder="곡 검색…">
+    </div>
+
+    <div class="song-picker" id="songPicker"></div>
+
+    <div class="form-actions">
+      <div id="pickerStats" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-dim)">0개 선택됨</div>
+      <div style="display:flex;gap:10px;margin-left:auto">
+        <button type="button" class="btn btn-ghost" id="cancelPicker">취소</button>
+        <button type="button" class="btn btn-primary" id="confirmPicker">추가</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'suno_archive_v1';
+  const PL_STORAGE_KEY = 'suno_archive_playlists_v1';
+  const THEME_KEY = 'suno_archive_theme';
+  const PL_SIZE_KEY = 'suno_archive_pl_size';
+  let songs = [];
+  let playlists = [];
+  let editingId = null;
+  let editingPlId = null;
+  let currentPlId = null;
+  let activeFilter = 'all';
+  let audioDataUrl = '';
+  let audioFilename = '';
+  let pickerSelected = new Set();
+  let selectedEmoji = '🎵';
+  let coverImageData = '';
+  let coverType = 'emoji';
+  let plSize = 'normal';
+
+  const EMOJI_LIST = ['🎵','🎶','🎼','🎤','🎧','🎹','🎸','🥁','🎺','🎷','🪕','🪗','🎻','☕','🌙','✨','🌅','🌊','🍂','❄️','🌸','🔥','⚡','💫','🌈','☁️','🍃','🌿','💭','📖','🚗','🎮','🏃','💪','🧘','🛋️','🛏️','🎬','🎨','📸'];
+
+  // ─── 테마 ───
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.querySelector('.icon-sun').style.display = theme === 'dark' ? 'none' : 'block';
+    document.querySelector('.icon-moon').style.display = theme === 'dark' ? 'block' : 'none';
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    const next = current === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  }
+
+  function loadTheme() {
+    let saved;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    applyTheme(saved || 'light');
+  }
+
+  // ─── 데이터 로드/저장 ───
+  function loadSongs() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      songs = raw ? JSON.parse(raw) : [];
+    } catch (e) { songs = []; }
+  }
+
+  function saveSongs() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(songs));
+    } catch (e) {
+      toast('저장 용량 초과! 오디오 파일 일부를 제거해주세요.');
+    }
+  }
+
+  function loadPlaylists() {
+    try {
+      const raw = localStorage.getItem(PL_STORAGE_KEY);
+      playlists = raw ? JSON.parse(raw) : [];
+    } catch (e) { playlists = []; }
+  }
+
+  function savePlaylists() {
+    try {
+      localStorage.setItem(PL_STORAGE_KEY, JSON.stringify(playlists));
+    } catch (e) { toast('저장 실패'); }
+  }
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  // ─── 토스트 ───
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // ─── 렌더링 ───
+  function getAllTags() {
+    const set = new Set();
+    songs.forEach(s => (s.tags || []).forEach(t => set.add(t)));
+    return Array.from(set).sort();
+  }
+
+  function renderFilterChips() {
+    const tags = getAllTags();
+    const wrap = document.getElementById('filterChips');
+    wrap.innerHTML = '';
+    const all = document.createElement('button');
+    all.className = 'chip' + (activeFilter === 'all' ? ' active' : '');
+    all.textContent = '전체';
+    all.onclick = () => { activeFilter = 'all'; render(); };
+    wrap.appendChild(all);
+    tags.forEach(tag => {
+      const c = document.createElement('button');
+      c.className = 'chip' + (activeFilter === tag ? ' active' : '');
+      c.textContent = '#' + tag;
+      c.onclick = () => { activeFilter = tag; render(); };
+      wrap.appendChild(c);
+    });
+  }
+
+  function render() {
+    const query = document.getElementById('search').value.trim().toLowerCase();
+    let filtered = songs.slice();
+
+    if (activeFilter !== 'all') {
+      filtered = filtered.filter(s => (s.tags || []).includes(activeFilter));
+    }
+
+    if (query) {
+      filtered = filtered.filter(s =>
+        (s.title || '').toLowerCase().includes(query) ||
+        (s.prompt || '').toLowerCase().includes(query) ||
+        (s.lyrics || '').toLowerCase().includes(query) ||
+        (s.notes || '').toLowerCase().includes(query) ||
+        (s.tags || []).some(t => t.toLowerCase().includes(query))
+      );
+    }
+
+    filtered.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+    document.getElementById('stats').innerHTML =
+      `곡 <span>${filtered.length}</span>개${songs.length !== filtered.length ? ` <span style="opacity:0.5">/ 전체 ${songs.length}</span>` : ''}`;
+
+    document.getElementById('songsCount').textContent = songs.length;
+    document.getElementById('plCount').textContent = playlists.length;
+
+    const grid = document.getElementById('grid');
+    grid.innerHTML = '';
+
+    if (filtered.length === 0) {
+      document.getElementById('empty').style.display = songs.length === 0 ? 'block' : 'none';
+      if (songs.length > 0 && filtered.length === 0) {
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><p>검색 결과가 없습니다.</p></div>';
+      }
+    } else {
+      document.getElementById('empty').style.display = 'none';
+      filtered.forEach(s => grid.appendChild(makeCard(s)));
+    }
+
+    renderFilterChips();
+    renderPlaylists();
+  }
+
+  // ─── 플레이리스트 렌더링 ───
+  function applyPlSize() {
+    const grid = document.getElementById('plGrid');
+    grid.classList.remove('size-small', 'size-normal', 'size-list');
+    grid.classList.add('size-' + plSize);
+    document.querySelectorAll('.size-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.size === plSize);
+    });
+  }
+
+  function setPlSize(size) {
+    plSize = size;
+    try { localStorage.setItem(PL_SIZE_KEY, size); } catch (e) {}
+    applyPlSize();
+  }
+
+  function loadPlSize() {
+    try {
+      const saved = localStorage.getItem(PL_SIZE_KEY);
+      if (saved) plSize = saved;
+    } catch (e) {}
+  }
+
+  function renderPlaylists() {
+    const query = document.getElementById('plSearch').value.trim().toLowerCase();
+    let filtered = playlists.slice();
+
+    if (query) {
+      filtered = filtered.filter(p =>
+        (p.name || '').toLowerCase().includes(query) ||
+        (p.description || '').toLowerCase().includes(query)
+      );
+    }
+
+    filtered.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+    document.getElementById('plStats').innerHTML =
+      `플레이리스트 <span>${filtered.length}</span>개`;
+
+    const grid = document.getElementById('plGrid');
+    grid.innerHTML = '';
+    applyPlSize();
+
+    if (filtered.length === 0) {
+      document.getElementById('plEmpty').style.display = playlists.length === 0 ? 'block' : 'none';
+      if (playlists.length > 0) {
+        grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><p>검색 결과가 없습니다.</p></div>';
+      }
+    } else {
+      document.getElementById('plEmpty').style.display = 'none';
+      filtered.forEach(p => grid.appendChild(makePlCard(p)));
+    }
+  }
+
+  function makePlCard(p) {
+    const card = document.createElement('div');
+    card.className = 'pl-card';
+    card.onclick = () => openPlDetail(p.id);
+
+    const count = (p.songIds || []).length;
+    const date = p.createdAt ? new Date(p.createdAt).toLocaleDateString('ko-KR', {year:'numeric',month:'long',day:'numeric'}) : '';
+    const hasImage = !!p.coverImage;
+    const coverContent = hasImage
+      ? `<img src="${escapeAttr(p.coverImage)}" alt="">`
+      : `<div class="pl-cover-emoji">${p.emoji || '🎵'}</div>`;
+
+    card.innerHTML = `
+      <div class="pl-cover${hasImage ? ' has-image' : ''}">
+        ${coverContent}
+      </div>
+      <div class="pl-title">${escapeHtml(p.name || '제목 없음')}</div>
+      <div class="pl-desc">${escapeHtml(p.description || '설명이 없습니다.')}</div>
+      <div class="pl-meta">
+        <span><span class="count">${count}</span> 곡</span>
+        <span>${date}</span>
+      </div>
+    `;
+    return card;
+  }
+
+  function escapeAttr(str) {
+    if (str == null) return '';
+    return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+  }
+
+  // ─── 플레이리스트 편집 ───
+  function openPlEdit(id) {
+    editingPlId = id;
+    const isEdit = !!id;
+    document.getElementById('plEditTitle').textContent = isEdit ? '플레이리스트 편집' : '새 플레이리스트';
+
+    if (isEdit) {
+      const p = playlists.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('fPlName').value = p.name || '';
+      document.getElementById('fPlDesc').value = p.description || '';
+      selectedEmoji = p.emoji || '🎵';
+      coverImageData = p.coverImage || '';
+      coverType = coverImageData ? 'image' : 'emoji';
+    } else {
+      document.getElementById('plForm').reset();
+      selectedEmoji = '🎵';
+      coverImageData = '';
+      coverType = 'emoji';
+    }
+
+    renderEmojiPicker();
+    applyCoverTab();
+    updateCoverPreview();
+    document.getElementById('modalPlEdit').classList.add('show');
+    setTimeout(() => document.getElementById('fPlName').focus(), 100);
+  }
+
+  function applyCoverTab() {
+    document.querySelectorAll('.cover-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.coverTab === coverType);
+    });
+    document.getElementById('coverEmojiPanel').style.display = coverType === 'emoji' ? '' : 'none';
+    document.getElementById('coverImagePanel').style.display = coverType === 'image' ? '' : 'none';
+  }
+
+  function updateCoverPreview() {
+    const preview = document.getElementById('coverPreview');
+    const upload = document.getElementById('coverUpload');
+    if (coverImageData) {
+      preview.style.display = 'block';
+      upload.style.display = 'none';
+      document.getElementById('coverPreviewImg').src = coverImageData;
+    } else {
+      preview.style.display = 'none';
+      upload.style.display = '';
+    }
+  }
+
+  function compressImage(file, maxSize = 800) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > height) {
+            if (width > maxSize) { height = (height * maxSize) / width; width = maxSize; }
+          } else {
+            if (height > maxSize) { width = (width * maxSize) / height; height = maxSize; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', 0.85));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderEmojiPicker() {
+    const grid = document.getElementById('emojiGrid');
+    grid.innerHTML = '';
+    EMOJI_LIST.forEach(e => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'emoji-btn' + (e === selectedEmoji ? ' selected' : '');
+      b.textContent = e;
+      b.onclick = () => {
+        selectedEmoji = e;
+        renderEmojiPicker();
+      };
+      grid.appendChild(b);
+    });
+  }
+
+  function closePlEdit() {
+    document.getElementById('modalPlEdit').classList.remove('show');
+    editingPlId = null;
+  }
+
+  function savePlaylist() {
+    const name = document.getElementById('fPlName').value.trim();
+    if (!name) { toast('이름을 입력해주세요'); return; }
+
+    const data = {
+      name,
+      description: document.getElementById('fPlDesc').value.trim(),
+      emoji: selectedEmoji,
+      coverImage: coverType === 'image' ? coverImageData : '',
+      updatedAt: Date.now()
+    };
+
+    if (editingPlId) {
+      const idx = playlists.findIndex(p => p.id === editingPlId);
+      playlists[idx] = { ...playlists[idx], ...data };
+      toast('플레이리스트를 수정했어요');
+    } else {
+      playlists.push({ id: uid(), createdAt: Date.now(), songIds: [], ...data });
+      toast('플레이리스트를 만들었어요');
+    }
+
+    savePlaylists();
+    closePlEdit();
+    if (currentPlId) renderPlDetail();
+    render();
+  }
+
+  // ─── 플레이리스트 상세 ───
+  function openPlDetail(id) {
+    currentPlId = id;
+    renderPlDetail();
+    switchTab(null);
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('viewPlDetail').classList.add('active');
+  }
+
+  function renderPlDetail() {
+    const p = playlists.find(x => x.id === currentPlId);
+    if (!p) return;
+
+    const cover = document.getElementById('plDetailCover');
+    if (p.coverImage) {
+      cover.classList.add('has-image');
+      cover.innerHTML = `<img src="${escapeAttr(p.coverImage)}" alt="">`;
+    } else {
+      cover.classList.remove('has-image');
+      cover.innerHTML = `<div class="pl-detail-cover-emoji">${p.emoji || '🎵'}</div>`;
+    }
+    document.getElementById('plDetailTitle').textContent = p.name || '제목 없음';
+    document.getElementById('plDetailDesc').textContent = p.description || '설명이 없습니다.';
+
+    const songIds = p.songIds || [];
+    const tracks = songIds.map(id => songs.find(s => s.id === id)).filter(Boolean);
+    document.getElementById('plDetailStats').innerHTML = `<span>${tracks.length}</span>곡`;
+
+    const list = document.getElementById('trackList');
+    list.innerHTML = '';
+
+    if (tracks.length === 0) {
+      list.style.display = 'none';
+      document.getElementById('trackEmpty').style.display = 'block';
+      return;
+    }
+    list.style.display = '';
+    document.getElementById('trackEmpty').style.display = 'none';
+
+    tracks.forEach((s, i) => {
+      const t = document.createElement('div');
+      t.className = 'track';
+      t.onclick = (e) => {
+        if (e.target.closest('.track-remove')) return;
+        openView(s.id);
+      };
+      const subtitle = (s.tags && s.tags.length) ? s.tags.slice(0, 3).map(x => '#' + x).join(' ') : (s.prompt ? s.prompt.slice(0, 50) : '—');
+      t.innerHTML = `
+        <div class="track-num">${String(i + 1).padStart(2, '0')}</div>
+        <div class="track-main">
+          <div class="track-title">${escapeHtml(s.title || '제목 없음')}</div>
+          <div class="track-sub">${escapeHtml(subtitle)}</div>
+        </div>
+        <div class="track-tags">${s.audioUrl || s.audioFile ? '<span class="tag" style="background:var(--secondary-soft);color:var(--secondary)">♪ AUDIO</span>' : ''}</div>
+        <button class="track-remove" title="플레이리스트에서 제거">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      `;
+      t.querySelector('.track-remove').onclick = (e) => {
+        e.stopPropagation();
+        removeTrackFromPl(s.id);
+      };
+      list.appendChild(t);
+    });
+  }
+
+  function removeTrackFromPl(songId) {
+    const p = playlists.find(x => x.id === currentPlId);
+    if (!p) return;
+    p.songIds = (p.songIds || []).filter(id => id !== songId);
+    p.updatedAt = Date.now();
+    savePlaylists();
+    renderPlDetail();
+    toast('곡을 제거했어요');
+  }
+
+  function deletePlaylist() {
+    if (!currentPlId) return;
+    if (!confirm('이 플레이리스트를 정말 삭제할까요? (곡 자체는 삭제되지 않습니다)')) return;
+    playlists = playlists.filter(p => p.id !== currentPlId);
+    savePlaylists();
+    currentPlId = null;
+    switchTab('playlists');
+    render();
+    toast('플레이리스트를 삭제했어요');
+  }
+
+  // ─── 곡 선택 모달 ───
+  function openSongPicker() {
+    pickerSelected = new Set();
+    document.getElementById('pickerSearch').value = '';
+    renderSongPicker();
+    document.getElementById('modalSongPicker').classList.add('show');
+  }
+
+  function renderSongPicker() {
+    const query = document.getElementById('pickerSearch').value.trim().toLowerCase();
+    const pl = playlists.find(x => x.id === currentPlId);
+    const existing = new Set(pl ? (pl.songIds || []) : []);
+
+    let list = songs.slice();
+    if (query) {
+      list = list.filter(s =>
+        (s.title || '').toLowerCase().includes(query) ||
+        (s.tags || []).some(t => t.toLowerCase().includes(query))
+      );
+    }
+    list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+    const wrap = document.getElementById('songPicker');
+    wrap.innerHTML = '';
+
+    if (list.length === 0) {
+      wrap.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-dim);font-size:13px">저장된 곡이 없습니다.</div>';
+      return;
+    }
+
+    list.forEach(s => {
+      const item = document.createElement('div');
+      const alreadyIn = existing.has(s.id);
+      item.className = 'picker-item' + (pickerSelected.has(s.id) ? ' selected' : '');
+      const sub = (s.tags && s.tags.length) ? s.tags.slice(0, 3).map(x => '#' + x).join(' ') : '—';
+      item.innerHTML = `
+        <div class="picker-checkbox">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="picker-info">
+          <div class="picker-title">${escapeHtml(s.title || '제목 없음')}</div>
+          <div class="picker-sub">${escapeHtml(sub)}</div>
+        </div>
+        ${alreadyIn ? '<span class="picker-already">추가됨</span>' : ''}
+      `;
+      if (!alreadyIn) {
+        item.onclick = () => {
+          if (pickerSelected.has(s.id)) pickerSelected.delete(s.id);
+          else pickerSelected.add(s.id);
+          renderSongPicker();
+          updatePickerStats();
+        };
+      } else {
+        item.style.opacity = '0.5';
+        item.style.cursor = 'default';
+      }
+      wrap.appendChild(item);
+    });
+    updatePickerStats();
+  }
+
+  function updatePickerStats() {
+    document.getElementById('pickerStats').textContent = `${pickerSelected.size}개 선택됨`;
+  }
+
+  function confirmAddTracks() {
+    if (pickerSelected.size === 0) { toast('곡을 선택해주세요'); return; }
+    const p = playlists.find(x => x.id === currentPlId);
+    if (!p) return;
+    p.songIds = (p.songIds || []).concat(Array.from(pickerSelected));
+    p.updatedAt = Date.now();
+    savePlaylists();
+    closeSongPicker();
+    renderPlDetail();
+    toast(`${pickerSelected.size}곡을 추가했어요`);
+  }
+
+  function closeSongPicker() {
+    document.getElementById('modalSongPicker').classList.remove('show');
+  }
+
+  // ─── 탭 전환 ───
+  function switchTab(tabName) {
+    if (tabName) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view' + tabName.charAt(0).toUpperCase() + tabName.slice(1)).classList.add('active');
+      if (tabName !== 'plDetail') currentPlId = null;
+    } else {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    }
+  }
+
+  function makeCard(s) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.onclick = () => openView(s.id);
+
+    const preview = s.prompt || s.lyrics || s.notes || '내용 없음';
+    const previewLabel = s.prompt ? 'PROMPT' : (s.lyrics ? 'LYRICS' : (s.notes ? 'NOTES' : ''));
+    const date = s.createdAt ? new Date(s.createdAt).toLocaleDateString('ko-KR', {year:'numeric',month:'long',day:'numeric'}) : '';
+
+    card.innerHTML = `
+      <div class="card-title">${escapeHtml(s.title || '제목 없음')}</div>
+      <div class="card-date">${date}</div>
+      ${previewLabel ? `
+        <div class="card-section">
+          <div class="card-label">${previewLabel}</div>
+          <div class="card-text">${escapeHtml(preview)}</div>
+        </div>
+      ` : ''}
+      ${(s.tags && s.tags.length) ? `
+        <div class="card-tags">
+          ${s.tags.slice(0, 5).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+        </div>
+      ` : ''}
+      <div class="card-foot">
+        <span>${s.lyrics ? '♪ 가사 있음' : '♪ 작곡'}</span>
+        <span class="${s.audioUrl || s.audioFile ? 'has-audio' : ''}">${s.audioUrl || s.audioFile ? '● AUDIO' : '○ no audio'}</span>
+      </div>
+    `;
+    return card;
+  }
+
+  function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+  }
+
+  // ─── 편집 모달 ───
+  function openEdit(id) {
+    editingId = id;
+    const isEdit = !!id;
+    document.getElementById('editTitle').textContent = isEdit ? '곡 편집' : '새 곡 추가';
+    document.getElementById('btnDelete').style.display = isEdit ? 'inline-flex' : 'none';
+
+    if (isEdit) {
+      const s = songs.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById('fTitle').value = s.title || '';
+      document.getElementById('fPrompt').value = s.prompt || '';
+      document.getElementById('fLyrics').value = s.lyrics || '';
+      document.getElementById('fTags').value = (s.tags || []).join(', ');
+      document.getElementById('fAudioUrl').value = s.audioUrl || '';
+      document.getElementById('fNotes').value = s.notes || '';
+      audioDataUrl = s.audioFile || '';
+      audioFilename = s.audioFilename || '';
+      updateAudioPreview();
+    } else {
+      document.getElementById('form').reset();
+      audioDataUrl = ''; audioFilename = '';
+      updateAudioPreview();
+    }
+
+    document.getElementById('modalEdit').classList.add('show');
+    setTimeout(() => document.getElementById('fTitle').focus(), 100);
+  }
+
+  function closeEdit() {
+    document.getElementById('modalEdit').classList.remove('show');
+    editingId = null;
+    audioDataUrl = ''; audioFilename = '';
+  }
+
+  function updateAudioPreview() {
+    const preview = document.getElementById('audioPreview');
+    if (audioDataUrl) {
+      preview.classList.add('show');
+      document.getElementById('audioPlayer').src = audioDataUrl;
+      document.getElementById('audioFilename').textContent = audioFilename || '업로드된 파일';
+    } else {
+      preview.classList.remove('show');
+      document.getElementById('audioPlayer').src = '';
+    }
+  }
+
+  function save() {
+    const title = document.getElementById('fTitle').value.trim();
+    if (!title) { toast('제목을 입력해주세요'); return; }
+
+    const data = {
+      title,
+      prompt: document.getElementById('fPrompt').value.trim(),
+      lyrics: document.getElementById('fLyrics').value.trim(),
+      tags: document.getElementById('fTags').value.split(',').map(t => t.trim()).filter(Boolean),
+      audioUrl: document.getElementById('fAudioUrl').value.trim(),
+      audioFile: audioDataUrl,
+      audioFilename: audioFilename,
+      notes: document.getElementById('fNotes').value.trim(),
+      updatedAt: Date.now()
+    };
+
+    if (editingId) {
+      const idx = songs.findIndex(s => s.id === editingId);
+      songs[idx] = { ...songs[idx], ...data };
+      toast('곡을 수정했어요');
+    } else {
+      songs.push({ id: uid(), createdAt: Date.now(), ...data });
+      toast('새 곡을 추가했어요');
+    }
+
+    saveSongs();
+    closeEdit();
+    render();
+  }
+
+  function deleteSong() {
+    if (!editingId) return;
+    if (!confirm('정말 이 곡을 삭제할까요?')) return;
+    const deletedId = editingId;
+    songs = songs.filter(s => s.id !== deletedId);
+    // 모든 플레이리스트에서도 제거
+    playlists.forEach(p => {
+      if (p.songIds) p.songIds = p.songIds.filter(id => id !== deletedId);
+    });
+    saveSongs();
+    savePlaylists();
+    closeEdit();
+    closeView();
+    render();
+    if (currentPlId) renderPlDetail();
+    toast('삭제했어요');
+  }
+
+  // ─── 상세 보기 ───
+  function openView(id) {
+    const s = songs.find(x => x.id === id);
+    if (!s) return;
+    editingId = id;
+
+    document.getElementById('vTitle').textContent = s.title || '제목 없음';
+    const date = s.createdAt ? new Date(s.createdAt).toLocaleString('ko-KR') : '';
+    document.getElementById('vDate').textContent = date;
+
+    const tagsWrap = document.getElementById('vTagsWrap');
+    tagsWrap.innerHTML = '';
+    (s.tags || []).forEach(t => {
+      const el = document.createElement('span');
+      el.className = 'tag';
+      el.textContent = t;
+      tagsWrap.appendChild(el);
+    });
+
+    toggleSection('vPromptSection', 'vPrompt', s.prompt);
+    toggleSection('vLyricsSection', 'vLyrics', s.lyrics);
+    toggleSection('vNotesSection', 'vNotes', s.notes);
+
+    const audioSection = document.getElementById('vAudioSection');
+    const audioContent = document.getElementById('vAudio');
+    if (s.audioUrl || s.audioFile) {
+      audioSection.style.display = '';
+      audioContent.innerHTML = '';
+      if (s.audioUrl) {
+        const a = document.createElement('a');
+        a.href = s.audioUrl;
+        a.target = '_blank';
+        a.style.color = 'var(--accent)';
+        a.style.wordBreak = 'break-all';
+        a.textContent = s.audioUrl;
+        audioContent.appendChild(a);
+      }
+      if (s.audioFile) {
+        const wrap = document.createElement('div');
+        if (s.audioUrl) wrap.style.marginTop = '10px';
+        if (s.audioFilename) {
+          const fn = document.createElement('div');
+          fn.style.fontSize = '11px';
+          fn.style.color = 'var(--text-dim)';
+          fn.style.fontFamily = "'JetBrains Mono', monospace";
+          fn.style.marginBottom = '6px';
+          fn.textContent = s.audioFilename;
+          wrap.appendChild(fn);
+        }
+        const audio = document.createElement('audio');
+        audio.controls = true;
+        audio.src = s.audioFile;
+        audio.style.width = '100%';
+        wrap.appendChild(audio);
+        audioContent.appendChild(wrap);
+      }
+    } else {
+      audioSection.style.display = 'none';
+    }
+
+    document.getElementById('modalView').classList.add('show');
+  }
+
+  function toggleSection(sectionId, contentId, text) {
+    const sec = document.getElementById(sectionId);
+    if (text) {
+      sec.style.display = '';
+      document.getElementById(contentId).textContent = text;
+    } else {
+      sec.style.display = 'none';
+    }
+  }
+
+  function closeView() {
+    document.getElementById('modalView').classList.remove('show');
+    editingId = null;
+  }
+
+  // ─── 내보내기 / 가져오기 ───
+  function exportData() {
+    const data = JSON.stringify({ songs, playlists, version: 2 }, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `suno-archive-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('JSON 파일로 내보냈어요');
+  }
+
+  function importData(file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const imported = JSON.parse(e.target.result);
+        let newSongs, newPlaylists;
+        if (Array.isArray(imported)) {
+          // 구버전 호환 (곡 배열만)
+          newSongs = imported;
+          newPlaylists = [];
+        } else if (imported.songs) {
+          newSongs = imported.songs || [];
+          newPlaylists = imported.playlists || [];
+        } else {
+          throw new Error('형식 오류');
+        }
+        const msg = `곡 ${newSongs.length}개, 플레이리스트 ${newPlaylists.length}개를 가져옵니다.\n[확인] = 기존 데이터에 추가\n[취소] = 기존 데이터를 모두 대체`;
+        if (!confirm(msg)) {
+          songs = newSongs;
+          playlists = newPlaylists;
+        } else {
+          songs = songs.concat(newSongs);
+          playlists = playlists.concat(newPlaylists);
+        }
+        saveSongs();
+        savePlaylists();
+        render();
+        toast('가져오기 완료');
+      } catch (err) {
+        toast('잘못된 파일입니다');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // ─── 이벤트 ───
+  document.getElementById('btnNew').onclick = () => openEdit(null);
+  document.getElementById('btnTheme').onclick = toggleTheme;
+
+  // 탭 클릭
+  document.querySelectorAll('.tab').forEach(t => {
+    t.onclick = () => switchTab(t.dataset.tab);
+  });
+
+  // 플레이리스트 관련
+  document.getElementById('btnNewPl').onclick = () => openPlEdit(null);
+  document.getElementById('plSearch').oninput = renderPlaylists;
+  document.getElementById('closePlEdit').onclick = closePlEdit;
+  document.getElementById('cancelPlEdit').onclick = closePlEdit;
+  document.getElementById('savePlEdit').onclick = savePlaylist;
+
+  // 크기 토글
+  document.querySelectorAll('.size-btn').forEach(b => {
+    b.onclick = () => setPlSize(b.dataset.size);
+  });
+
+  // 커버 탭 전환
+  document.querySelectorAll('.cover-tab').forEach(t => {
+    t.onclick = () => {
+      coverType = t.dataset.coverTab;
+      applyCoverTab();
+    };
+  });
+
+  // 커버 이미지 업로드
+  document.getElementById('coverUpload').onclick = () => document.getElementById('coverFile').click();
+  document.getElementById('coverFile').onchange = async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      toast('파일이 너무 큽니다 (최대 2MB)');
+      e.target.value = '';
+      return;
+    }
+    try {
+      coverImageData = await compressImage(file, 800);
+      updateCoverPreview();
+    } catch (err) {
+      toast('이미지를 불러올 수 없어요');
+    }
+    e.target.value = '';
+  };
+
+  document.getElementById('removeCover').onclick = () => {
+    coverImageData = '';
+    updateCoverPreview();
+  };
+
+  document.getElementById('backToPlList').onclick = () => switchTab('playlists');
+  document.getElementById('btnEditPl').onclick = () => openPlEdit(currentPlId);
+  document.getElementById('btnDeletePl').onclick = deletePlaylist;
+  document.getElementById('btnAddTracks').onclick = openSongPicker;
+
+  document.getElementById('closeSongPicker').onclick = closeSongPicker;
+  document.getElementById('cancelPicker').onclick = closeSongPicker;
+  document.getElementById('confirmPicker').onclick = confirmAddTracks;
+  document.getElementById('pickerSearch').oninput = renderSongPicker;
+
+  document.getElementById('modalPlEdit').onclick = e => {
+    if (e.target.id === 'modalPlEdit') closePlEdit();
+  };
+  document.getElementById('modalSongPicker').onclick = e => {
+    if (e.target.id === 'modalSongPicker') closeSongPicker();
+  };
+  document.getElementById('closeEdit').onclick = closeEdit;
+  document.getElementById('cancelEdit').onclick = closeEdit;
+  document.getElementById('saveEdit').onclick = save;
+  document.getElementById('btnDelete').onclick = deleteSong;
+
+  document.getElementById('closeView').onclick = closeView;
+  document.getElementById('btnCloseView2').onclick = closeView;
+  document.getElementById('btnEditFromView').onclick = () => {
+    const id = editingId;
+    closeView();
+    openEdit(id);
+  };
+
+  document.getElementById('search').oninput = render;
+  document.getElementById('btnExport').onclick = exportData;
+  document.getElementById('btnImport').onclick = () => document.getElementById('importFile').click();
+  document.getElementById('importFile').onchange = e => {
+    if (e.target.files[0]) importData(e.target.files[0]);
+    e.target.value = '';
+  };
+
+  document.getElementById('fAudioFile').onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.size > 8 * 1024 * 1024) {
+      toast('파일이 너무 큽니다 (최대 8MB). URL 링크를 사용하세요.');
+      e.target.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      audioDataUrl = ev.target.result;
+      audioFilename = file.name;
+      updateAudioPreview();
+    };
+    reader.readAsDataURL(file);
+  };
+
+  document.getElementById('removeAudio').onclick = () => {
+    audioDataUrl = ''; audioFilename = '';
+    document.getElementById('fAudioFile').value = '';
+    updateAudioPreview();
+  };
+
+  // 모달 외부 클릭 시 닫기
+  document.getElementById('modalEdit').onclick = e => {
+    if (e.target.id === 'modalEdit') closeEdit();
+  };
+  document.getElementById('modalView').onclick = e => {
+    if (e.target.id === 'modalView') closeView();
+  };
+
+  // ESC 키
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (document.getElementById('modalEdit').classList.contains('show')) closeEdit();
+      else if (document.getElementById('modalView').classList.contains('show')) closeView();
+      else if (document.getElementById('modalPlEdit').classList.contains('show')) closePlEdit();
+      else if (document.getElementById('modalSongPicker').classList.contains('show')) closeSongPicker();
+    }
+    // Ctrl/Cmd + S 저장
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+      if (document.getElementById('modalEdit').classList.contains('show')) {
+        e.preventDefault();
+        save();
+      } else if (document.getElementById('modalPlEdit').classList.contains('show')) {
+        e.preventDefault();
+        savePlaylist();
+      }
+    }
+  });
+
+  // 초기화
+  loadTheme();
+  loadPlSize();
+  loadSongs();
+  loadPlaylists();
+  render();
+
+  // Service Worker 등록 (오프라인 사용 가능, GitHub Pages 등 HTTPS에서만 작동)
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+
+</body>
+</html>
